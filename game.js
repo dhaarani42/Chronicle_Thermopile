@@ -892,7 +892,8 @@
 
   document.addEventListener("keydown", event => {
     const key = event.key.toLowerCase();
-    if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) event.preventDefault();
+    if (!byId("game-screen").classList.contains("hidden") &&
+      ["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) event.preventDefault();
     if (byId("howto-screen").classList.contains("hidden") === false && key === "escape") {
       returnFromHowTo();
       return;
