@@ -68,10 +68,11 @@
     panel.insertBefore(summary, list);
   }
 
-  Promise.all(testFiles.map(loadTestFile))
-    .then(runTests)
-    .catch(error => {
-      panel.textContent = `Browser checks could not start: ${error.message}`;
-      panel.classList.add("fail");
-    });
+  (async () => {
+    for (const file of testFiles) await loadTestFile(file);
+    await runTests();
+  })().catch(error => {
+    panel.textContent = `Browser checks could not start: ${error.message}`;
+    panel.classList.add("fail");
+  });
 })();
