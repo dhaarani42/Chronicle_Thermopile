@@ -958,6 +958,81 @@
     window.requestAnimationFrame(animationFrame);
   }
 
+  if (new URLSearchParams(window.location.search).get("test") === "1") {
+    window.__emberboundTest = Object.freeze({
+      reset() {
+        state.completed = [false, false];
+        state.level = null;
+        state.cells = [];
+        state.laneEnergy = [];
+        state.actions = 0;
+        state.cycleActions = 0;
+        state.gravity = 2;
+        state.ink = 0;
+        state.selected = null;
+        state.paused = false;
+        state.ended = false;
+        state.score = 0;
+        state.particles = [];
+        state.links = [];
+        byId("modal-layer").classList.add("hidden");
+        localStorage.removeItem("emberbound-progress");
+        updateLevelCards();
+        switchScreen("landing-screen");
+      },
+      unlockFirstPage() {
+        state.completed[0] = true;
+        updateLevelCards();
+      },
+      start(index) {
+        if (index === 1 && !state.completed[0]) throw new Error("The second page is locked.");
+        startLevel(index);
+      },
+      select(id) {
+        const cell = state.cells.find(item => item.id === id);
+        if (!cell) throw new Error(`No ember cell named ${id}.`);
+        selectCell(cell);
+      },
+      move(dx, dy) {
+        return moveSelected(dx, dy);
+      },
+      rotate() {
+        rotateSelected();
+      },
+      tend() {
+        stokeHeat();
+      },
+      pause() {
+        pauseGame();
+      },
+      resume() {
+        resumeGame();
+      },
+      restart() {
+        restartLevel();
+      },
+      press(key) {
+        document.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+      },
+      snapshot() {
+        return {
+          level: state.level ? state.level.id : null,
+          ink: state.ink,
+          actions: state.actions,
+          cycleActions: state.cycleActions,
+          gravity: state.gravity,
+          energies: [...state.laneEnergy],
+          cells: state.cells.map(({ id, x, y, temp, dir }) => ({ id, x, y, temp, dir })),
+          selected: state.selected,
+          connectedLanes: connectedLanes().map(item => item.index),
+          paused: state.paused,
+          ended: state.ended,
+          completed: [...state.completed]
+        };
+      }
+    });
+  }
+
   loadProgress();
   resizeCanvas();
   animationFrame();

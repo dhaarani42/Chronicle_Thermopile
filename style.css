@@ -170,6 +170,9 @@ kbd { flex: 0 0 auto; min-width: 34px; padding: 5px 6px; border: 1px solid rgba(
 .page-flash.turn { animation: page-turn .52s ease-in-out; }
 .toast { position: fixed; z-index: 6; top: 86px; left: 50%; max-width: calc(100% - 30px); padding: 10px 17px; transform: translate(-50%,-12px); border: 1px solid rgba(224,188,125,.39); background: rgba(31,23,16,.95); color: #ecd7aa; font-size: 16px; opacity: 0; pointer-events: none; transition: .24s ease; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
 .toast.show { transform: translate(-50%,0); opacity: 1; }
+.test-panel { position: fixed; z-index: 8; right: 14px; bottom: 14px; width: min(390px, calc(100vw - 28px)); max-height: min(54vh, 430px); overflow: auto; padding: 12px 14px; border: 1px solid rgba(224,188,125,.48); background: rgba(24,18,13,.97); color: #e8d8b6; box-shadow: 0 10px 35px rgba(0,0,0,.45); font: 14px/1.4 var(--serif); }
+.test-panel h2 { margin: 0 0 7px; color: var(--gold-bright); font: 600 11px var(--display); letter-spacing: .12em; text-transform: uppercase; }
+.test-panel ol { margin: 0; padding-left: 23px; }.test-panel li { margin: 2px 0; }.test-panel .pass { color: #a9d6a3; }.test-panel .fail { color: #ff9e85; }
 @keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes breathe { 0%,100% { transform: scale(.96); filter: drop-shadow(0 0 18px rgba(255,107,46,.36)); } 50% { transform: scale(1.05); filter: drop-shadow(0 0 31px rgba(255,145,64,.62)); } }
 @keyframes page-turn { 0% { opacity: 0; transform: scaleY(0); } 34% { opacity: .84; transform: scaleY(1); } 63% { opacity: .76; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(0); } }

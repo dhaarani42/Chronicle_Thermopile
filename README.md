@@ -17,3 +17,7 @@ Open `index.html` in a modern desktop or mobile browser. The game uses no extern
 - Open every door before the page's ink-action counter reaches zero. **P** or **Esc** pauses; use the sound button to mute or unmute.
 
 The First Page introduces the circuit and gravity turn. The Divided Chapter adds a second lane and door, extra rune orientations, and a shorter ink budget. Completing the first page unlocks the second; progress is saved in the browser when local storage is available.
+
+## Browser regression checks
+
+Open `index.html?test=1` to run the offline browser checks. The test-only controls are enabled only for that URL; ordinary game sessions do not expose them.
