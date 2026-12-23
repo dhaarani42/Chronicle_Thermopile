@@ -32,7 +32,7 @@
     }
   };
 
-  const testFiles = Array.from({ length: 22 }, (_, index) =>
+  const testFiles = Array.from({ length: 23 }, (_, index) =>
     `tests/${String(index + 1).padStart(2, "0")}-game.js`);
 
   function loadTestFile(src) {
