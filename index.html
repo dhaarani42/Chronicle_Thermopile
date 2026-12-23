@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="A thermal logic puzzle inside an enchanted manuscript.">
+  <title>Emberbound: The Shifting Manuscript</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Emberbound home">
+        <span class="wordmark-sigil" aria-hidden="true">✦</span>
+        <span>EMBERBOUND</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Turn sound off" title="Sound on">♫</button>
+        <button class="icon-button" id="help-button" type="button" aria-label="How to play" title="How to play">?</button>
+        <button class="icon-button hidden" id="pause-button" type="button" aria-label="Pause game" title="Pause">Ⅱ</button>
+      </div>
+    </header>
+
+    <section class="screen landing-screen" id="landing-screen" aria-labelledby="game-title">
+      <div class="landing-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="sigil sigil-top">✧</div><div class="sigil sigil-bottom">✦</div>
+        <div class="ember ember-main"></div><div class="ember ember-small"></div>
+        <div class="book-mark">❧</div>
+      </div>
+      <div class="landing-copy">
+        <p class="eyebrow">A manuscript of shifting elements</p>
+        <h1 id="game-title">EMBERBOUND<span>THE SHIFTING MANUSCRIPT</span></h1>
+        <p class="intro">The old pages still remember the warmth of their first fire. Reconnect their ember cells, gather the escaping heat, and wake the doors before the ink runs dry.</p>
+        <div class="landing-actions">
+          <button class="button button-primary" id="start-button" type="button">Begin the tale <span aria-hidden="true">→</span></button>
+          <button class="button button-quiet" id="landing-help-button" type="button">How to play</button>
+        </div>
+        <p class="microcopy"><span class="live-dot"></span> Two illustrated pages · A little patience, a little warmth</p>
+      </div>
+      <div class="corner-ornament corner-left" aria-hidden="true">❧</div>
+      <div class="corner-ornament corner-right" aria-hidden="true">❧</div>
+    </section>
+
+    <section class="screen howto-screen hidden" id="howto-screen" aria-labelledby="howto-title">
+      <div class="section-heading">
+        <p class="eyebrow">Read the marginalia</p>
+        <h2 id="howto-title">A page is a small machine.</h2>
+        <p>Bring the matching runes together. The rest is a matter of timing.</p>
+      </div>
+      <div class="lesson-layout">
+        <nav class="lesson-tabs" aria-label="How to play topics">
+          <button class="lesson-tab active" type="button" data-lesson="cells"><span>01</span> Ember cells</button>
+          <button class="lesson-tab" type="button" data-lesson="gravity"><span>02</span> Wandering gravity</button>
+          <button class="lesson-tab" type="button" data-lesson="ink"><span>03</span> The fading ink</button>
+        </nav>
+        <article class="lesson-card" aria-live="polite">
+          <div class="lesson-symbol" id="lesson-symbol" aria-hidden="true">☼</div>
+          <div>
+            <p class="eyebrow" id="lesson-kicker">The living circuit</p>
+            <h3 id="lesson-heading">Make the runes meet.</h3>
+            <p id="lesson-copy">Select a cell, then move it one space at a time. Hot and cold cells exchange heat only when they touch and their little ports face one another. Each exchange feeds that page’s door.</p>
+          </div>
+          <div class="lesson-demo" id="lesson-demo" aria-label="Diagram: hot and cold cells facing one another">
+            <span class="demo-cell hot-demo">H <i>›</i></span><span class="demo-flow">···</span><span class="demo-cell cold-demo"><i>‹</i> C</span>
+          </div>
+        </article>
+      </div>
+      <div class="controls-panel">
+        <p class="eyebrow">Your hands on the page</p>
+        <div class="control-list">
+          <div class="control-item"><kbd>↑ ↓ ← →</kbd><span>Move a selected cell<br><small>W A S D work too</small></span></div>
+          <div class="control-item"><kbd>CLICK</kbd><span>Select or drag a cell<br><small>Drop onto a neighboring space</small></span></div>
+          <div class="control-item"><kbd>R</kbd><span>Turn its rune port<br><small>Without a cell selected: restart page</small></span></div>
+          <div class="control-item"><kbd>SPACE</kbd><span>Gather heat / select cell<br><small>Tend a connected circuit</small></span></div>
+          <div class="control-item"><kbd>P&nbsp; / &nbsp;ESC</kbd><span>Pause or resume</span></div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <button class="button button-quiet" id="howto-back" type="button">← Back</button>
+        <button class="button button-primary" id="howto-begin" type="button">Choose a page <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="screen select-screen hidden" id="select-screen" aria-labelledby="select-title">
+      <div class="section-heading">
+        <p class="eyebrow">Two pages, one old spell</p>
+        <h2 id="select-title">Choose a page.</h2>
+        <p>Each page teaches a new way to keep the manuscript alive.</p>
+      </div>
+      <div class="page-cards">
+        <button class="page-card" id="level-one-button" type="button">
+          <span class="page-number">I</span>
+          <span class="page-art page-art-one" aria-hidden="true"><i>☼</i><b>⋯</b><i>❄</i></span>
+          <span class="page-name">The First Page</span>
+          <span class="page-description">A gentle lesson in joining two embers. Watch gravity turn for the first time.</span>
+          <span class="page-status" id="level-one-status">Ready to read <span>→</span></span>
+        </button>
+        <button class="page-card locked" id="level-two-button" type="button" aria-disabled="true">
+          <span class="page-number">II</span>
+          <span class="page-art page-art-two" aria-hidden="true"><i>☼</i><b>⋯</b><i>❄</i><em>☼</em><b>⋯</b><i>❄</i></span>
+          <span class="page-name">The Divided Chapter</span>
+          <span class="page-description">Two distant lanes, two stubborn doors, and less time for the ink to linger.</span>
+          <span class="page-status" id="level-two-status">Complete the first page to open <span>⌑</span></span>
+        </button>
+      </div>
+      <div class="screen-footer">
+        <button class="button button-quiet" id="select-back" type="button">← Main menu</button>
+        <p class="microcopy">Progress stays on this device.</p>
+      </div>
+    </section>
+
+    <section class="screen game-screen hidden" id="game-screen" aria-label="Puzzle page">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow" id="game-chapter">PAGE I · TUTORIAL</p>
+          <h2 id="game-level-name">The First Page</h2>
+        </div>
+        <div class="game-heading-actions">
+          <button class="small-button" id="restart-button" type="button" title="Restart this page (R)">↻ <span>Restart</span></button>
+          <button class="small-button" id="game-menu-button" type="button">Pages</button>
+        </div>
+      </div>
+      <div class="game-layout">
+        <div class="board-wrap">
+          <div class="board-topline"><span id="board-note">A cool breath waits beyond the gap.</span><span class="board-glyph" aria-hidden="true">✧</span></div>
+          <canvas id="game-canvas" aria-label="Puzzle board. Select an ember cell, then move it next to its matching cell." tabindex="0"></canvas>
+          <div class="board-footer"><span><i class="legend-dot hot-dot"></i> Hot ember</span><span><i class="legend-dot cold-dot"></i> Cooling ember</span><span><i class="legend-rune"></i> Facing rune ports must match</span></div>
+        </div>
+        <aside class="hud">
+          <div class="hud-ink">
+            <div class="hud-label"><span>FADING INK</span><strong id="ink-value">20</strong></div>
+            <div class="ink-track"><div class="ink-fill" id="ink-fill"></div></div>
+            <p id="ink-caption">Actions before this page fades</p>
+          </div>
+          <div class="hud-stats">
+            <div class="stat-card energy-card"><span class="stat-icon">✧</span><div><small>HARVESTED HEAT</small><strong id="energy-value">0<span> / 34</span></strong></div></div>
+            <div class="stat-card"><span class="stat-icon gravity-icon" id="gravity-icon">↓</span><div><small>GRAVITY</small><strong id="gravity-value">Down</strong></div></div>
+            <div class="stat-card"><span class="stat-icon action-icon">⟳</span><div><small>NEXT TURN</small><strong id="action-value">0 <span>/ 5</span></strong></div></div>
+          </div>
+          <div class="door-panel">
+            <div class="hud-label"><span>SEALED DOORS</span><span class="door-mark">✥</span></div>
+            <div id="door-list" class="door-list"></div>
+          </div>
+          <div class="selected-panel" id="selected-panel">
+            <span class="selected-caption">IN HAND</span>
+            <strong id="selected-name">Nothing selected</strong>
+            <div class="selected-details" id="selected-details">Click a glowing cell to begin.</div>
+            <button class="small-button tend-button" id="tend-button" type="button" disabled>✦ &nbsp; Tend the heat</button>
+          </div>
+          <p class="context-hint" id="context-hint">Select the hot cell, then guide it toward the blue ember.</p>
+        </aside>
+      </div>
+      <div class="mobile-controls" aria-label="Touch movement controls">
+        <button type="button" data-move="up" aria-label="Move up">↑</button>
+        <div><button type="button" data-move="left" aria-label="Move left">←</button><button type="button" data-action="select" aria-label="Select or confirm">✦</button><button type="button" data-move="right" aria-label="Move right">→</button></div>
+        <button type="button" data-move="down" aria-label="Move down">↓</button>
+      </div>
+      <div class="game-bottom"><span>Arrows move · R turns a rune · Space gathers heat · P pauses</span><span id="score-value">PAGE SCORE&nbsp; 0</span></div>
+    </section>
+
+    <div class="modal-layer hidden" id="modal-layer" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <span class="modal-sigil" id="modal-sigil" aria-hidden="true">✧</span>
+        <p class="eyebrow" id="modal-eyebrow">A moment of stillness</p>
+        <h2 id="modal-title">The page is paused.</h2>
+        <p class="modal-copy" id="modal-copy">The ink will wait while you gather your thoughts.</p>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+    <div class="page-flash" id="page-flash" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer class="site-footer"><span>✧</span> A tiny tale written in heat &amp; ink <span>✧</span></footer>
+  </main>
+</body>
+</html>
